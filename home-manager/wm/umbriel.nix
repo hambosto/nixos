@@ -175,7 +175,7 @@
           size = config.stylix.cursor.size;
           theme = config.stylix.cursor.name;
         };
-        focus.follows_mouse = true;
+        focus.follows_mouse = "always";
         keyboard = {
           layout = "us";
           repeat_delay = 600;
@@ -190,12 +190,12 @@
 
       keybinds = {
         "Mod+Space" = "spawn ${lib.getExe pkgs.noctalia} msg panel-toggle launcher";
-        "Mod+Return" = "spawn ${lib.getExe pkgs.kitty}";
+        "Mod+Return" = "spawn ${lib.getExe pkgs.ghostty}";
         "Mod+Escape" = "spawn ${lib.getExe pkgs.noctalia} msg panel-toggle session";
 
         "Mod+A" = "spawn ${lib.getExe pkgs.noctalia} msg annotate";
-        "Mod+E" = "spawn ${lib.getExe pkgs.kitty} -e ${lib.getExe pkgs.yazi}";
-        "Mod+B" = "spawn ${lib.getExe pkgs.kitty} -e ${lib.getExe pkgs.btop}";
+        "Mod+E" = "spawn ${lib.getExe pkgs.ghostty} -e ${lib.getExe pkgs.yazi}";
+        "Mod+B" = "spawn ${lib.getExe pkgs.ghostty} -e ${lib.getExe pkgs.btop}";
 
         "Mod+Q" = "window-close";
         "Mod+F" = "window-toggle-fullscreen";

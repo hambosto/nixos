@@ -233,7 +233,7 @@
         };
         clock.format = "{:%H:%M %p}";
         control-center.glyph = "menu-2";
-        launcher.glyph = "snowflake";
+        launcher.glyph = "grid-dots";
         network.show_label = true;
         workspaces = {
           hide_when_empty = true;

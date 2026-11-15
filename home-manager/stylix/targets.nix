@@ -14,6 +14,7 @@
   forge.enable = false;
   gdu.enable = false;
   gedit.enable = false;
+  ghostty.enable = true;
   gnome.enable = false;
   gtk = {
     enable = true;
@@ -23,7 +24,7 @@
   helix.enable = true;
   hyprland.hyprpaper.enable = false;
   kde.enable = false;
-  kitty.enable = true;
+  kitty.enable = false;
   mako.enable = false;
   neovide.enable = false;
   neovim.enable = false;

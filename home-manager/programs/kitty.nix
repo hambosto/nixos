@@ -1,7 +1,7 @@
 { config, lib, ... }:
 {
   programs.kitty = {
-    enable = true;
+    enable = false;
     font = lib.mkForce {
       name = config.stylix.fonts.monospace.name;
       size = config.stylix.fonts.sizes.terminal;

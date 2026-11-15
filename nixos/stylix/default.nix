@@ -3,22 +3,22 @@
   stylix = {
     enable = true;
     base16Scheme = {
-      base00 = "041f24";
-      base01 = "0e282e";
-      base02 = "1c363c";
-      base03 = "506b71";
-      base04 = "849fa1";
-      base05 = "b6d2d4";
-      base06 = "c8e5e8";
-      base07 = "d9f6f9";
-      base08 = "ce625b";
-      base09 = "a37f53";
-      base0A = "798955";
-      base0B = "5c8e6c";
-      base0C = "4f8c96";
-      base0D = "5989a2";
-      base0E = "ab6fa4";
-      base0F = "997e6f";
+      base00 = "0F1517";
+      base01 = "1C2324";
+      base02 = "2F3638";
+      base03 = "5C6365";
+      base04 = "999E9B";
+      base05 = "B5B9B6";
+      base06 = "CBD0CD";
+      base07 = "DEE3DF";
+      base08 = "AD6B74";
+      base09 = "BA6936";
+      base0A = "ACA066";
+      base0B = "6A8A6C";
+      base0C = "5B8B85";
+      base0D = "668694";
+      base0E = "8377AB";
+      base0F = "BA6758";
     };
     cursor = {
       name = "Bibata-Modern-Ice";
@@ -56,7 +56,7 @@
       dark = "Colloid-Dark";
       light = "Colloid-Light";
     };
-    image = ../../assets/marina-bay-sands.png;
+    image = ../../assets/chainsaw_man.png;
     opacity = {
       applications = 0.7;
       desktop = 0.7;

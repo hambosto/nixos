@@ -1,7 +1,7 @@
 { config, lib, ... }:
 {
   programs.ghostty = {
-    enable = false;
+    enable = true;
     enableFishIntegration = true;
     settings = {
       background-opacity = lib.mkForce config.stylix.opacity.terminal;

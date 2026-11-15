@@ -13,7 +13,8 @@ let
     fileManager = "yazi.desktop";
     officeSuite = "libreoffice.desktop";
     pdfViewer = "org.pwmt.zathura-pdf-mupdf.desktop";
-    terminal = "kitty.desktop";
+    # terminal = "kitty.desktop";
+    terminal = "com.mitchellh.ghostty.desktop";
     discord = "vesktop.desktop";
   };
 
