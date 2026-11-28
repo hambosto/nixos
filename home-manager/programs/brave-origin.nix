@@ -1,6 +1,6 @@
 { pkgs, ... }: {
   programs.brave-origin = {
-    enable = false;
+    enable = true;
     package = pkgs.brave-origin.overrideAttrs {
       commandLineArgs = [
         "--ozone-platform=wayland"

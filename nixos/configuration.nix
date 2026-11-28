@@ -3,8 +3,8 @@
   imports = [
     inputs.disko.nixosModules.default
     inputs.home-manager.nixosModules.default
-    inputs.noctalia.nixosModules.umbriel
     inputs.stylix.nixosModules.default
+    inputs.umbriel.nixosModules.default
     ./boot
     ./disko
     ./docs

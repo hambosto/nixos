@@ -2,24 +2,7 @@
 {
   stylix = {
     enable = true;
-    base16Scheme = {
-      base00 = "0F1517";
-      base01 = "1C2324";
-      base02 = "2F3638";
-      base03 = "5C6365";
-      base04 = "999E9B";
-      base05 = "B5B9B6";
-      base06 = "CBD0CD";
-      base07 = "DEE3DF";
-      base08 = "AD6B74";
-      base09 = "BA6936";
-      base0A = "ACA066";
-      base0B = "6A8A6C";
-      base0C = "5B8B85";
-      base0D = "668694";
-      base0E = "8377AB";
-      base0F = "BA6758";
-    };
+    base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-hard.yaml";
     cursor = {
       name = "Bibata-Modern-Ice";
       package = pkgs.bibata-cursors;
@@ -56,7 +39,7 @@
       dark = "Colloid-Dark";
       light = "Colloid-Light";
     };
-    image = ../../assets/chainsaw_man.png;
+    image = ../../assets/koi.png;
     opacity = {
       applications = 0.7;
       desktop = 0.7;

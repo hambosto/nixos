@@ -1,6 +1,3 @@
 {
-  imports = [
-    ./ouranos.nix
-    ./polkit-gnome.nix
-  ];
+  imports = [ ./polkit-gnome.nix ];
 }

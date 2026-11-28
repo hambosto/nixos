@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   tomlFormat = pkgs.formats.toml { };
   configFile = {
@@ -29,7 +34,7 @@ let
       characters = "*";
       mode = "characters";
     };
-    session.command = "${lib.getExe' pkgs.umbriel "start-umbriel"}";
+    session.command = "${lib.getExe' config.programs.umbriel.package "start-umbriel"}";
     theme = {
       border = "white";
       text = "green";

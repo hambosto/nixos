@@ -28,6 +28,7 @@
   mako.enable = false;
   neovide.enable = false;
   neovim.enable = false;
+  nixos-icons.enable = false;
   noctalia-shell.enable = false;
   noctalia.enable = false;
   obsidian.enable = false;

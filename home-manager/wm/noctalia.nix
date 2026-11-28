@@ -216,6 +216,7 @@
           freeze_screen = false;
           save_to_file = true;
         };
+        session.show_shortcuts = false;
         settings_show_advanced = true;
         settings_window_translucent = true;
         shadow.alpha = 0.7;
@@ -225,11 +226,16 @@
         mode = "dark";
         source = "custom";
       };
-      wallpaper.enabled = false;
+      wallpaper = {
+        enabled = true;
+        default = {
+          path = config.stylix.image;
+        };
+        transition_on_startup = true;
+      };
       widget = {
         battery = {
           display_mode = "graphic";
-          scale = 0.95;
         };
         clock.format = "{:%H:%M %p}";
         control-center.glyph = "menu-2";
