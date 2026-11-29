@@ -39,7 +39,7 @@
       dark = "Colloid-Dark";
       light = "Colloid-Light";
     };
-    image = ../../assets/koi.png;
+    image = ../../assets/bike.jpg;
     opacity = {
       applications = 0.7;
       desktop = 0.7;

@@ -18,6 +18,20 @@
             name = "nix";
           }
         ]
+        (lib.mkIf config.programs.gcc.enable [
+          {
+            auto-format = true;
+            formatter.command = lib.getExe' pkgs.clang-tools "clang-format";
+            language-servers = [ "clangd" ];
+            name = "c";
+          }
+          {
+            auto-format = true;
+            formatter.command = lib.getExe' pkgs.clang-tools "clang-format";
+            language-servers = [ "clangd" ];
+            name = "cpp";
+          }
+        ])
         (lib.mkIf config.programs.go.enable [
           {
             auto-format = true;
@@ -57,6 +71,9 @@
 
       language-server = lib.mkMerge [
         { nixd.command = lib.getExe pkgs.nixd; }
+        (lib.mkIf config.programs.gcc.enable {
+          clangd.command = lib.getExe' pkgs.clang-tools "clangd";
+        })
         (lib.mkIf config.programs.go.enable {
           gopls.command = lib.getExe pkgs.gopls;
         })

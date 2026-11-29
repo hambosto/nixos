@@ -1,3 +1,3 @@
 {
-  programs.gcc.enable = true;
+  programs.gcc.enable = false;
 }
