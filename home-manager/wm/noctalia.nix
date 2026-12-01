@@ -231,6 +231,7 @@
         default = {
           path = config.stylix.image;
         };
+        fill_color = "on_primary";
         transition_on_startup = true;
       };
       widget = {
