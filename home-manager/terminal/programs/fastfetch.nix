@@ -14,7 +14,7 @@
           "6" = base0D;
         };
         padding.left = 3;
-        source = ../../assets/fastfetch-logo.txt;
+        source = ../../../assets/fastfetch-logo.txt;
         type = "file";
       };
 

@@ -1,12 +1,14 @@
 {
   imports = [
-    ./home
+    ./browsers
+    ./dev
+    ./editors
+    ./media
     ./modules
-    ./programs
     ./scripts
-    ./services
-    ./stylix
-    ./wm
-    ./xdg
+    ./system
+    ./terminal
+    ./user
+    ./desktop
   ];
 }

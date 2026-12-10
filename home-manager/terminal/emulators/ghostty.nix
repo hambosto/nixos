@@ -6,7 +6,7 @@
     settings = {
       background-opacity = lib.mkForce config.stylix.opacity.terminal;
       background-blur = true;
-      custom-shader = "${../../assets/cursor_lightning.glsl}";
+      custom-shader = "${../../../assets/cursor_lightning.glsl}";
       font-family = lib.mkForce config.stylix.fonts.monospace.name;
       font-size = lib.mkForce config.stylix.fonts.sizes.terminal;
       window-width = 950;
