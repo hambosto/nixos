@@ -6,6 +6,7 @@
     ./gnome-disks.nix
     ./nano.nix
     ./nix-ld.nix
+    ./ssh.nix
     ./umbriel.nix
   ];
 }
