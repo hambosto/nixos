@@ -28,6 +28,7 @@
     ./home-manager.nix
     ./htop.nix
     ./imv.nix
+    ./keepassxc.nix
     ./kitty.nix
     ./lazydocker.nix
     ./lazygit.nix

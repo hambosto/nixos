@@ -358,12 +358,19 @@
           match.app_id = "^dev.noctalia.Noctalia$";
         }
         {
+          block_capture = true;
           default_floating = true;
           default_floating_size_px = {
             height = 600;
             width = 800;
           };
           match.app_id = "^dev.noctalia.UmbrielSharePicker$";
+        }
+        {
+          block_capture = true;
+          blur = false;
+          match.app_id = "^meetingly$";
+          opacity = 0.80;
         }
       ];
 

@@ -1,3 +1,3 @@
 {
-  imports = [ ./polkit-gnome.nix ];
+  imports = [ ];
 }

@@ -6,7 +6,7 @@
 }:
 {
   programs.opencode = {
-    enable = false;
+    enable = true;
     cli = {
       theme = {
         name = "stylix";
@@ -27,10 +27,10 @@
           };
         })
       ];
-      plugin = [ "@dietrichgebert/ponytail" ];
-      prompt = {
-        paste = "full";
-      };
+      # plugin = [ "@dietrichgebert/ponytail" ];
+      # prompt = {
+      #   paste = "full";
+      # };
     };
 
     skills = lib.mkMerge [ ];

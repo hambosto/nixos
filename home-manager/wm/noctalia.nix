@@ -206,11 +206,12 @@
         panel = {
           control_center_placement = "attached";
           control_center_position = "center";
-          launcher_placement = "attached";
+          launcher_placement = "floating";
+          polkit_placement = "floating";
           session_placement = "attached";
           transparency_mode = "glass";
         };
-        polkit_agent = false;
+        polkit_agent = true;
         screenshot = {
           copy_to_clipboard = false;
           freeze_screen = false;
