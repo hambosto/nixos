@@ -1,11 +1,11 @@
 { inputs, ... }:
 [
   (final: prev: {
-    crates-docs = prev.callPackage ../packages/crates-docs.nix { };
-    freepi-bridge = prev.callPackage ../packages/freepi-bridge.nix { };
-    harmonyos-sans = prev.callPackage ../packages/harmonyos-sans.nix { };
-    meetingly = prev.callPackage ../packages/meetingly.nix { };
-    pokego = prev.callPackage ../packages/pokego.nix { };
+    crates-docs = prev.callPackage ../pkgs/crates-docs.nix { };
+    freepi-bridge = prev.callPackage ../pkgs/freepi-bridge.nix { };
+    harmonyos-sans = prev.callPackage ../pkgs/harmonyos-sans.nix { };
+    meetingly = prev.callPackage ../pkgs/meetingly.nix { };
+    pokego = prev.callPackage ../pkgs/pokego.nix { };
   })
   inputs.nix-vscode-extensions.overlays.default
   inputs.noctalia.overlays.default

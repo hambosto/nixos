@@ -1,12 +1,17 @@
 {
-  system.stateVersion = "24.11";
-  system.etc.overlay.enable = true;
-  system.etc.overlay.mutable = false;
-  system.tools = {
-    nixos-install.enable = false;
-    nixos-enter.enable = false;
-    nixos-build-vms.enable = false;
-    nixos-generate-config.enable = false;
-    nixos-option.enable = false;
-  };
+  imports = [
+    ./dbus.nix
+    ./documentation.nix
+    ./environment.nix
+    ./home-manager.nix
+    ./locale.nix
+    ./logging.nix
+    ./memory.nix
+    ./power.nix
+    ./system.nix
+    ./systemd.nix
+    ./userborn.nix
+    ./users.nix
+    ./virtualisation.nix
+  ];
 }

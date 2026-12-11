@@ -12,4 +12,6 @@
       Settings.AutoConnect = true;
     };
   };
+
+  systemd.network.wait-online.enable = false;
 }

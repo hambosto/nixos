@@ -1,7 +1,7 @@
 {
   imports = [
-    ./configuration.nix
     ./bluetooth.nix
+    ./configuration.nix
     ./graphics.nix
   ];
 }

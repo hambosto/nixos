@@ -7,6 +7,5 @@
     ./nano.nix
     ./nix-ld.nix
     ./ssh.nix
-    ./umbriel.nix
   ];
 }

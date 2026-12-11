@@ -6,25 +6,13 @@
     inputs.stylix.nixosModules.default
     inputs.umbriel.nixosModules.default
     ./boot
-    ./disko
-    ./docs
-    ./environment
-    ./fonts
+    ./desktop
     ./hardware
-    ./home-manager
-    ./i18n
     ./networking
     ./nix
-    ./nixpkgs
-    ./packages
     ./programs
     ./security
-    ./services
-    ./stylix
+    ./storage
     ./system
-    ./systemd
-    ./time
-    ./users
-    ./virtualisation
   ];
 }

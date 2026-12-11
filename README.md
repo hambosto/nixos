@@ -47,7 +47,7 @@ nixos-generate-config --no-filesystems --show-hardware-config > nixos/hardware/c
 ### 5. Run the Partitioning Script
 
 ```bash
-sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --mode destroy,format,mount nixos/disko/ext4-luks.nix
+sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --mode destroy,format,mount nixos/storage/ext4-luks.nix
 ```
 
 ### 6. Install the System
@@ -63,9 +63,9 @@ After installation completes, reboot your system. You'll be greeted with the Nix
 This configuration is designed to be easily customizable:
 
 - **Hardware profiles**: Located in `nixos/hardware/`
-- **User configurations**: Modify `nixos/users/` to add or adjust user accounts
-- **System services**: Edit service configurations in `nixos/services/`
-- **Package selection**: Adjust packages in `nixos/packages/`
+- **Domains**: `boot/`, `desktop/`, `hardware/`, `networking/`, `programs/`, `security/`, `storage/`, `system/` under `nixos/` — one folder per domain, each with a `default.nix` aggregator
+- **User configurations**: Modify `nixos/system/users.nix` to add or adjust user accounts
+- **System services**: Edit service configurations under `nixos/system/` and `nixos/desktop/`
 
 The modular structure makes it simple to adapt the configuration to your specific needs without having to understand the entire system at once.
 

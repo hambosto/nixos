@@ -2,7 +2,7 @@
 set -euo pipefail
 
 FLAKE_TARGET="vivobook-m1403qa"
-DISKO_CONFIG="nixos/disko/ext4-luks.nix"
+DISKO_CONFIG="nixos/storage/ext4-luks.nix"
 HARDWARE_CONFIG="nixos/hardware/configuration.nix"
 
 echo "==> Generating hardware configuration..."
