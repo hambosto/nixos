@@ -1,4 +1,7 @@
+{ lib, ... }:
 {
+  home.pointerCursor.x11.enable = lib.mkForce false;
+
   stylix = {
     enableReleaseChecks = false;
     targets = {
