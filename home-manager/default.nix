@@ -2,6 +2,7 @@
   imports = [
     ./browsers
     ./dev
+    ./office
     ./editors
     ./media
     ./modules

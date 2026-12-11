@@ -1,6 +1,6 @@
 {
   programs.keepassxc = {
-    enable = true;
+    enable = false;
     settings = {
       Browser.Enabled = true;
       Browser.UpdateBinaryPath = false;

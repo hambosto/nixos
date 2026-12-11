@@ -189,11 +189,11 @@
       };
 
       keybinds = {
-        "Mod+Space" = "spawn ${lib.getExe pkgs.noctalia} msg panel-toggle launcher";
+        "Mod+Space" = "spawn ${lib.getExe config.programs.noctalia.package} msg panel-toggle launcher";
         "Mod+Return" = "spawn ${lib.getExe pkgs.ghostty}";
-        "Mod+Escape" = "spawn ${lib.getExe pkgs.noctalia} msg panel-toggle session";
+        "Mod+Escape" = "spawn ${lib.getExe config.programs.noctalia.package} msg panel-toggle session";
 
-        "Mod+A" = "spawn ${lib.getExe pkgs.noctalia} msg annotate";
+        "Mod+A" = "spawn ${lib.getExe config.programs.noctalia.package} msg annotate";
         "Mod+E" = "spawn ${lib.getExe pkgs.ghostty} -e ${lib.getExe pkgs.yazi}";
         "Mod+B" = "spawn ${lib.getExe pkgs.ghostty} -e ${lib.getExe pkgs.btop}";
 
@@ -266,22 +266,23 @@
         "Mod+WheelUp" = "workspace-previous";
         "Mod+WheelDown" = "workspace-next";
 
-        "Alt+Tab" = "spawn ${lib.getExe pkgs.noctalia} msg window-switcher hold";
+        "Alt+Tab" = "spawn ${lib.getExe config.programs.noctalia.package} msg window-switcher hold";
 
-        "Print" = "spawn ${lib.getExe pkgs.noctalia} msg screenshot-region";
-        "Shift+Print" = "spawn ${lib.getExe pkgs.noctalia} msg screenshot-fullscreen";
-        "Ctrl+Print" = "spawn ${lib.getExe pkgs.noctalia} msg screenshot-annotate";
+        "Print" = "spawn ${lib.getExe config.programs.noctalia.package} msg screenshot-region";
+        "Shift+Print" = "spawn ${lib.getExe config.programs.noctalia.package} msg screenshot-fullscreen";
+        "Ctrl+Print" = "spawn ${lib.getExe config.programs.noctalia.package} msg screenshot-annotate";
 
         "Mod+S" = "window-toggle-scratchpad";
         "Mod+Shift+S" = "scratchpad-toggle";
         "Mod+Ctrl+S" = "window-restore-from-scratchpad";
 
-        "XF86AudioLowerVolume" = "spawn ${lib.getExe pkgs.noctalia} msg volume-down";
-        "XF86AudioMicMute" = "spawn ${lib.getExe pkgs.noctalia} msg mic-mute";
-        "XF86AudioMute" = "spawn ${lib.getExe pkgs.noctalia} msg volume-mute";
-        "XF86AudioRaiseVolume" = "spawn ${lib.getExe pkgs.noctalia} msg volume-up";
-        "XF86MonBrightnessDown" = "spawn ${lib.getExe pkgs.noctalia} msg brightness-down";
-        "XF86MonBrightnessUp" = "spawn ${lib.getExe pkgs.noctalia} msg brightness-up";
+        "XF86AudioLowerVolume" = "spawn ${lib.getExe config.programs.noctalia.package} msg volume-down";
+        "XF86AudioMicMute" = "spawn ${lib.getExe config.programs.noctalia.package} msg mic-mute";
+        "XF86AudioMute" = "spawn ${lib.getExe config.programs.noctalia.package} msg volume-mute";
+        "XF86AudioRaiseVolume" = "spawn ${lib.getExe config.programs.noctalia.package} msg volume-up";
+        "XF86MonBrightnessDown" =
+          "spawn ${lib.getExe config.programs.noctalia.package} msg brightness-down";
+        "XF86MonBrightnessUp" = "spawn ${lib.getExe config.programs.noctalia.package} msg brightness-up";
       };
 
       layer_rule = [
