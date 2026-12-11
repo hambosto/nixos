@@ -1,7 +1,7 @@
 {
   system.etc.overlay.enable = true;
   system.etc.overlay.mutable = false;
-  system.stateVersion = "24.11";
+  system.stateVersion = "27.05";
   system.tools = {
     nixos-build-vms.enable = false;
     nixos-enter.enable = false;

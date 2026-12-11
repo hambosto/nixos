@@ -208,11 +208,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796911154,
-        "narHash": "sha256-ux8kt1p5AjA9OFT4oFe++igpNt+45tNx1NR4XtCb9xc=",
+        "lastModified": 1796999617,
+        "narHash": "sha256-GfmmFRfI3qNJTBCagbCZezVQV8fOZJa2w9OzB+clR0A=",
         "owner": "nix-community",
         "repo": "nix-vscode-extensions",
-        "rev": "b77704e6b5445e40ebf7c6a6e5f710981401c26c",
+        "rev": "6296b04c1cdee023ec97ee8c0bfc36576b7587de",
         "type": "github"
       },
       "original": {
@@ -268,11 +268,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796896929,
-        "narHash": "sha256-2//aNpI49F9AEmmtsXK4rqXPgpgeGzs6xehC7alk2rY=",
+        "lastModified": 1797009197,
+        "narHash": "sha256-bzFA44eQueLxRZHUbZjaVxO4PmPEnLM27GrCKg/ljeo=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "7468f8f8bd0100bb4fcc96c2e5e88923ae36d1b9",
+        "rev": "23772cb5c83935b657f8e6fc8df08f19468eab96",
         "type": "github"
       },
       "original": {
@@ -290,11 +290,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796993865,
-        "narHash": "sha256-PG6UlSVTDcMUQZjsmyEl54jbcSNmDpJtukKcfFruIY0=",
+        "lastModified": 1797014333,
+        "narHash": "sha256-QoLotJUUwXkZfsZTesxJH2HxBFDLmk93LKr+XAkK5rA=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "404988cbcf496ab0cb8f324665adc0e6317eed3b",
+        "rev": "40bc5edce4f50927f6d27dd2aea7ae40cc803c9a",
         "type": "github"
       },
       "original": {
@@ -439,11 +439,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1796992761,
-        "narHash": "sha256-FsM4oInNo+me5ZJC8rKYe9d3A8YKkqOhhLpf/W6IRq4=",
+        "lastModified": 1797014022,
+        "narHash": "sha256-Xm527856rFVIE0KTfZAu77cg4zYu8WGLJhSNde9cwMU=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "6d7fedda447450b7bb8e17fa14e301fdf29ff8a7",
+        "rev": "e4f9d1f51d197940047e6bdbc1aaa3289c98d657",
         "type": "github"
       },
       "original": {

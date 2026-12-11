@@ -7,7 +7,7 @@
       geminicommit
     ];
     pointerCursor.x11.enable = lib.mkForce false;
-    stateVersion = "24.11";
+    stateVersion = "27.05";
     username = "ilham";
   };
 }
