@@ -1,102 +1,70 @@
 # NixOS Configuration
 
-A declarative, reproducible NixOS configuration flake for streamlined system setup. This repository provides everything you need to quickly deploy and maintain your NixOS system with confidence.
+My personal NixOS + Home Manager config for an ASUS Vivobook M1403QA
+(`vivobook-m1403qa`, user `ilham`). Desktop is Umbriel with Noctalia,
+themed by Stylix.
 
-## ✨ Features
+## Layout
 
-- **Hardware-aware configurations** - Automatically adapts to your specific hardware
-- **Modular architecture** - Easily extend or modify individual components
-- **Declarative system management** - What you see is what you get, every time
-- **Flake-powered** - Leveraging the latest Nix features for reproducibility
-- **Disko integration** - Automated disk partitioning and formatting
+```
+flake.nix        inputs, the vivobook-m1403qa output
+install.sh       automated install
+assets/          wallpaper, avatar, Ghostty shader, fastfetch logo
+overlays/        custom packages from pkgs/, plus NUR and others
+nixos/           system configuration
+home-manager/    user configuration
+```
 
-## 📋 Prerequisites
+## Setup
 
-- A computer with NixOS minimal installation media booted
-- Internet connection
-- Basic familiarity with Nix concepts
-- USB drive (8GB+) for creating bootable installation media
+- Limine boots with Secure Boot; keys enroll during install
+- Disk: GPT, 500 MiB ESP + LUKS2/ext4 root (`nixos/storage/ext4-luks.nix`)
+- PipeWire audio, greetd login, Fish shell
+- Documentation, Bluetooth, coredump, persistent journal, log rotation,
+  and virtualisation are off
 
-## 🚀 Installation
+## Install
 
-Follow these steps to deploy this configuration:
+Use the NixOS minimal ISO.
 
-### 1. Boot into NixOS Minimal Installation Media
+> ⚠️ **Warning:** `install.sh` reformats `/dev/nvme0n1`. Whatever is on
+> that disk gets deleted.
 
-Download the [NixOS minimal ISO](https://nixos.org/download.html#nixos-iso) and boot your computer using this installation media. The minimal ISO is recommended as it provides just the essentials needed for installation without unnecessary packages.
-
-### 2. Install Git
+Put Secure Boot in Setup Mode in BIOS first. Enrollment happens during
+install, so this has to happen before `./install.sh` runs. Afterwards,
+enable Secure Boot again and check with `bootctl status`.
 
 ```bash
 nix-shell -p git
-```
-
-### 3. Clone This Repository
-
-```bash
 git clone https://github.com/hambosto/nixos.git
 cd nixos
+./install.sh
 ```
 
-### 4. Generate Hardware Configuration
+The script generates the hardware config, partitions the disk with
+disko, installs the system, then powers off after 10 seconds. Log in as
+`ilham` after the LUKS prompt. There is no root password; use `sudo`.
+
+Optional TPM unlock (PCR 7 only):
 
 ```bash
-nixos-generate-config --no-filesystems --show-hardware-config > nixos/hardware/configuration.nix
+sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 --wipe-slot=tpm2 /dev/nvme0n1p2
 ```
 
-### 5. Run the Partitioning Script
+## Update
 
 ```bash
-sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --mode destroy,format,mount nixos/storage/ext4-luks.nix
+nh os switch
+nix flake update   # when updating inputs
 ```
 
-### 6. Install the System
+Both `stateVersion`s are `27.05`. Leave them alone on routine upgrades.
 
-```bash
-sudo nixos-install --root /mnt --no-root-passwd --flake .#vivobook-m1403qa
-```
+## Notes
 
-After installation completes, reboot your system. You'll be greeted with the NixOS login screen where you can sign in using the root password you set during installation.
-
-## 🔧 Customization
-
-This configuration is designed to be easily customizable:
-
-- **Hardware profiles**: Located in `nixos/hardware/`
-- **Domains**: `boot/`, `desktop/`, `hardware/`, `networking/`, `programs/`, `security/`, `storage/`, `system/` under `nixos/` — one folder per domain, each with a `default.nix` aggregator
-- **User configurations**: Modify `nixos/system/users.nix` to add or adjust user accounts
-- **System services**: Edit service configurations under `nixos/system/` and `nixos/desktop/`
-
-The modular structure makes it simple to adapt the configuration to your specific needs without having to understand the entire system at once.
-
-## ⚠️ Troubleshooting
-
-If you encounter issues during installation or rebuild:
-
-- Verify your hardware configuration matches your actual hardware
-- Ensure Nix flakes are enabled (`experimental-features = nix-command flakes` in nix configuration)
-- Check that all paths in the configuration exist
-- Examine logs with `journalctl -xe` for detailed error information
-
-For persistent issues, please file a detailed bug report in the GitHub issue tracker.
-
-## 👥 Contributing
-
-**Note on contributions**: This repository contains my personal NixOS configuration tailored to my specific needs and hardware. While you're welcome to submit issues or PRs, please be aware that contributions may not be accepted if they don't align with my use case. 
-
-**Instead of PRs, I encourage you to:**
-- Fork this repository
-- Adapt it to your own needs
-- Use it as inspiration for your own NixOS configuration
-
-If you find a bug or security issue, I'd still appreciate an issue report!
-
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE) - see the LICENSE file for details.
-
----
-
-**Note**: This configuration is primarily designed for personal use but shared in hopes it may be useful to others. While care has been taken to make it adaptable, you may need to adjust certain aspects to suit your specific hardware and preferences.
-
-**Important**: This configuration requires the minimal NixOS installation ISO. Using the full/graphical ISO may lead to conflicts with the packages and configurations defined in this flake.
+- This is my personal config for this laptop. If you reuse it, change at
+  least the password hash (`nixos/system/users.nix`), git identity
+  (`home-manager/dev/vcs/git.nix`), hostname, and timezone.
+- Journald stores nothing persistently and coredump is off, so logs
+  only exist for the current boot.
+- MIT. See [LICENSE](LICENSE).
