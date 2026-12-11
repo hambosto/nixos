@@ -1,9 +1,8 @@
 {
   imports = [
-    ./gpg.nix
-    ./home-manager.nix
-    ./keepassxc.nix
+    ./secrets
     ./stylix.nix
+    ./tooling
     ./xdg.nix
   ];
 }
