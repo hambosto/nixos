@@ -11,6 +11,11 @@
         hide_k_threads = true;
       };
       styles = with config.lib.stylix.colors.withHashtag; {
+        battery = {
+          high_battery_color = base0B;
+          low_battery_color = base08;
+          medium_battery_color = base0A;
+        };
         cpu = {
           all_entry_color = base0C;
           avg_entry_color = base08;
@@ -24,10 +29,11 @@
             base0E
           ];
         };
+        graphs.graph_color = base05;
+        legend_text.color = base05;
         memory = {
-          ram_color = base0B;
+          arc_color = base0D;
           cache_color = base08;
-          swap_color = base09;
           gpu_colors = [
             base0C
             base0E
@@ -36,33 +42,27 @@
             base0A
             base0B
           ];
-          arc_color = base0D;
+          ram_color = base0B;
+          swap_color = base09;
         };
         network = {
           rx_color = base0B;
-          tx_color = base08;
           rx_total_color = base0D;
+          tx_color = base08;
           tx_total_color = base0B;
         };
-        battery = {
-          high_battery_color = base0B;
-          medium_battery_color = base0A;
-          low_battery_color = base08;
-        };
         tables.headers.color = base06;
-        graphs.graph_color = base05;
-        legend_text.color = base05;
         widgets = {
           bg_color = base00;
           border_color = base03;
-          selected_border_color = base0D;
-          widget_title.color = base05;
-          text.color = base05;
-          selected_text = {
-            color = base0D;
-            bg_color = base03;
-          };
           disabled_text.color = base02;
+          selected_border_color = base0D;
+          selected_text = {
+            bg_color = base03;
+            color = base0D;
+          };
+          text.color = base05;
+          widget_title.color = base05;
         };
       };
     };

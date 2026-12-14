@@ -2,6 +2,12 @@
 {
   programs.fish = {
     enable = true;
+    interactiveShellInit = ''
+      set fish_greeting
+      if [ -z "$NVIM" ] && [ "$TERM_PROGRAM" != "vscode" ] && [ "$TERM_PROGRAM" != "zed" ]
+          ${lib.getExe pkgs.fastfetch}
+      end
+    '';
     plugins = [
       {
         name = "z";
@@ -32,11 +38,5 @@
       cat = "${lib.getExe pkgs.bat} --paging=never";
       tree = "${lib.getExe pkgs.eza} --icons=always --tree --no-quotes";
     };
-    interactiveShellInit = ''
-      set fish_greeting
-      if [ -z "$NVIM" ] && [ "$TERM_PROGRAM" != "vscode" ] && [ "$TERM_PROGRAM" != "zed" ]
-          ${lib.getExe pkgs.fastfetch}
-      end
-    '';
   };
 }

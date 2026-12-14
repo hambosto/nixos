@@ -8,68 +8,42 @@
   programs.gh = {
     enable = false;
     settings = {
-      git_protocol = "ssh";
       editor = (lib.getExe' pkgs.helix "hx");
+      git_protocol = "ssh";
     };
   };
 
   programs.gh-dash = {
     enable = config.programs.gh.enable;
     settings = {
-      prSections = [
-        {
-          title = "My Pull Requests";
-          filters = "is:open author:@me";
-          type = null;
-        }
-        {
-          title = "Needs My Review";
-          filters = "is:open review-requested:@me";
-          type = null;
-        }
-        {
-          title = "Involved";
-          filters = "is:open involves:@me -author:@me";
-          type = null;
-        }
-      ];
-      issuesSections = [
-        {
-          title = "My Issues";
-          filters = "is:open author:@me";
-        }
-        {
-          title = "Assigned";
-          filters = "is:open assignee:@me";
-        }
-        {
-          title = "Involved";
-          filters = "is:open involves:@me -author:@me";
-        }
-      ];
-
-      repo = {
-        branchesRefetchIntervalSeconds = 30;
-        prsRefetchIntervalSeconds = 60;
-      };
+      confirmQuit = false;
       defaults = {
-        preview = {
-          open = true;
-          width = 50;
-        };
-        prsLimit = 20;
-        prApproveComment = "LGTM";
         issuesLimit = 20;
-        view = "prs";
         layout = {
-          prs = {
-            updatedAt = {
-              width = 5;
+          issues = {
+            assignees = {
+              hidden = true;
+              width = 20;
             };
             createdAt = {
               width = 5;
             };
+            creator = {
+              width = 10;
+            };
+            creatorIcon = {
+              hidden = false;
+            };
             repo = {
+              width = 15;
+            };
+            updatedAt = {
+              width = 5;
+            };
+          };
+          prs = {
+            assignees = {
+              hidden = true;
               width = 20;
             };
             author = {
@@ -78,53 +52,79 @@
             authorIcon = {
               hidden = false;
             };
-            assignees = {
-              width = 20;
-              hidden = true;
-            };
             base = {
-              width = 15;
               hidden = true;
-            };
-            lines = {
               width = 15;
-            };
-          };
-          issues = {
-            updatedAt = {
-              width = 5;
             };
             createdAt = {
               width = 5;
             };
-            repo = {
+            lines = {
               width = 15;
             };
-            creator = {
-              width = 10;
-            };
-            creatorIcon = {
-              hidden = false;
-            };
-            assignees = {
+            repo = {
               width = 20;
-              hidden = true;
+            };
+            updatedAt = {
+              width = 5;
             };
           };
         };
+        prApproveComment = "LGTM";
+        preview = {
+          open = true;
+          width = 50;
+        };
+        prsLimit = 20;
         refetchIntervalMinutes = 30;
+        view = "prs";
       };
+      issuesSections = [
+        {
+          filters = "is:open author:@me";
+          title = "My Issues";
+        }
+        {
+          filters = "is:open assignee:@me";
+          title = "Assigned";
+        }
+        {
+          filters = "is:open involves:@me -author:@me";
+          title = "Involved";
+        }
+      ];
       keybindings = {
-        universal = [ ];
+        branches = [ ];
         issues = [ ];
         prs = [ ];
-        branches = [ ];
+        universal = [ ];
       };
-      repoPaths = { };
       pager = {
         diff = (lib.getExe pkgs.diffnav);
       };
-      confirmQuit = false;
+      prSections = [
+        {
+          filters = "is:open author:@me";
+          title = "My Pull Requests";
+          type = null;
+        }
+        {
+          filters = "is:open review-requested:@me";
+          title = "Needs My Review";
+          type = null;
+        }
+        {
+          filters = "is:open involves:@me -author:@me";
+          title = "Involved";
+          type = null;
+        }
+      ];
+
+      repo = {
+        branchesRefetchIntervalSeconds = 30;
+        prsRefetchIntervalSeconds = 60;
+      };
+      repoPaths = { };
       showAuthorIcons = true;
       smartFilteringAtLaunch = true;
     };

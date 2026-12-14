@@ -11,9 +11,9 @@
         size = config.stylix.fonts.sizes.terminal;
       };
       window = {
+        blur = true;
         decorations = "none";
         opacity = lib.mkForce config.stylix.opacity.terminal;
-        blur = true;
       };
     };
   };

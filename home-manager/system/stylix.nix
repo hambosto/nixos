@@ -1,7 +1,4 @@
-{ lib, ... }:
 {
-  home.pointerCursor.x11.enable = lib.mkForce false;
-
   stylix = {
     enableReleaseChecks = false;
     targets = {
@@ -12,9 +9,9 @@
       emacs.enable = false;
       firefox = {
         enable = true;
-        profileNames = [ "default" ];
         colorTheme.enable = false;
         firefoxGnomeTheme.enable = true;
+        profileNames = [ "default" ];
       };
       fish.enable = true;
       forge.enable = false;
@@ -35,11 +32,12 @@
       neovide.enable = false;
       neovim.enable = false;
       nixos-icons.enable = false;
-      noctalia-shell.enable = false;
       noctalia.enable = false;
+      noctalia-shell.enable = false;
       obsidian.enable = false;
       opencode.enable = false;
       qt.enable = true;
+      river.enable = false;
       rofi.enable = false;
       spicetify.enable = false;
       swaync.enable = false;

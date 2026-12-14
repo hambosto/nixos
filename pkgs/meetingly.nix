@@ -14,11 +14,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "meetingly";
-  version = "1.3.3";
+  version = "1.3.4";
 
   src = fetchurl {
+    hash = "sha256-Rl/9uEqf1R8ItWz0+rSuugytPcEOo4S1Q7wcy6GB+aQ=";
     url = "https://meetinglyai.com/download/Meetingly-${finalAttrs.version}-amd64.deb";
-    hash = "sha256-ch/1u9Y0OdUOFjTFD1CVKlcVkuGgf8jXOhSIa94Atls=";
   };
 
   nativeBuildInputs = [
@@ -38,8 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
     vulkan-loader
   ];
 
-  dontConfigure = true;
   dontBuild = true;
+  dontConfigure = true;
   dontStrip = true;
 
   unpackPhase = ''
@@ -79,17 +79,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   desktopItems = [
     (makeDesktopItem {
-      name = "meetingly";
-      desktopName = "Meetingly";
-      genericName = "Meeting Assistant";
-      comment = "AI assistant for meetings and interviews";
-      exec = "meetingly %U";
-      icon = "meetingly";
-      startupWMClass = "Meetingly";
       categories = [
         "Office"
         "AudioVideo"
       ];
+      comment = "AI assistant for meetings and interviews";
+      desktopName = "Meetingly";
+      exec = "meetingly %U";
+      genericName = "Meeting Assistant";
+      icon = "meetingly";
+      name = "meetingly";
+      startupWMClass = "Meetingly";
     })
   ];
 

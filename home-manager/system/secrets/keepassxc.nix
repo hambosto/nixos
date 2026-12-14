@@ -1,13 +1,13 @@
 {
   programs.keepassxc = {
-    enable = false;
+    enable = true;
     settings = {
       Browser.Enabled = true;
       Browser.UpdateBinaryPath = false;
+      FdoSecrets.Enabled = true;
       General = {
         MinimizeAfterUnlock = true;
       };
-      FdoSecrets.Enabled = true;
       GUI = {
         AdvancedSettings = true;
         ApplicationTheme = "dark";
@@ -18,10 +18,10 @@
         MinimizeToTray = true;
         ShowTrayIcon = true;
       };
-      SSHAgent.Enabled = false;
       Security = {
         LockDatabaseIdleSeconds = 18000;
       };
+      SSHAgent.Enabled = false;
     };
   };
 }

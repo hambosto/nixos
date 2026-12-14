@@ -1,13 +1,12 @@
 {
   programs.zathura = {
     enable = true;
-
     options = {
-      guioptions = "v";
       adjust-open = "width";
-      statusbar-basename = true;
+      guioptions = "v";
       render-loading = false;
       scroll-step = 120;
+      statusbar-basename = true;
     };
   };
 }

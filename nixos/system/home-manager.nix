@@ -7,9 +7,9 @@
       inputs.umbriel.homeModules.default
     ];
     useGlobalPkgs = true;
-    useUserPackages = true;
     users = {
       ilham = import ../../home-manager;
     };
+    useUserPackages = true;
   };
 }

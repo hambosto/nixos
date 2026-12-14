@@ -20,91 +20,91 @@
 
       modules = [
         {
-          type = "custom";
           format = "────────────────────────────────────────────────";
+          type = "custom";
         }
         {
-          type = "os";
           key = " ";
           keyColor = "blue";
+          type = "os";
         }
         {
-          type = "kernel";
           key = " ";
           keyColor = "yellow";
+          type = "kernel";
         }
         {
-          type = "packages";
           key = " ";
           keyColor = "red";
+          type = "packages";
         }
 
         {
-          type = "terminal";
           key = " ";
           keyColor = "yellow";
+          type = "terminal";
         }
         {
-          type = "wm";
           key = " ";
           keyColor = "blue";
+          type = "wm";
         }
         {
-          type = "custom";
           format = "────────────────────────────────────────────────";
+          type = "custom";
         }
         {
-          type = "title";
           key = " ";
           keyColor = "magenta";
+          type = "title";
         }
         {
-          type = "custom";
           format = "────────────────────────────────────────────────";
+          type = "custom";
         }
         {
-          type = "host";
           key = " 󰌢";
           keyColor = "green";
+          type = "host";
         }
         {
-          type = "display";
           key = " 󰍹";
           keyColor = "red";
+          type = "display";
         }
         {
-          type = "cpu";
           key = " ";
           keyColor = "magenta";
+          type = "cpu";
         }
         {
-          type = "gpu";
+          format = "{1} {2}";
           key = " ";
           keyColor = "blue";
-          format = "{1} {2}";
+          type = "gpu";
         }
         {
-          type = "memory";
           key = " ";
           keyColor = "green";
+          type = "memory";
         }
         {
-          type = "disk";
           key = " ";
           keyColor = "cyan";
+          type = "disk";
         }
         {
-          type = "uptime";
           key = " ";
           keyColor = "cyan";
+          type = "uptime";
         }
         {
-          type = "custom";
           format = "────────────────────────────────────────────────";
+          type = "custom";
         }
         {
-          type = "colors";
           symbol = "circle";
+          type = "colors";
         }
       ];
     };

@@ -8,16 +8,16 @@ stdenvNoCC.mkDerivation {
   version = "1.0"; # from font metadata
 
   src = fetchzip {
-    url = "https://developer.huawei.com/images/download/general/HarmonyOS-Sans.zip";
     hash = "sha256-c10AIlce3WSqzKI9cq9LoobRJHgbqnzBo/d958Acz/A=";
     stripRoot = false;
+    url = "https://developer.huawei.com/images/download/general/HarmonyOS-Sans.zip";
   };
 
-  dontPatch = true;
-  dontConfigure = true;
-  dontBuild = true;
   doCheck = false;
+  dontBuild = true;
+  dontConfigure = true;
   dontFixup = true;
+  dontPatch = true;
 
   installPhase = ''
     runHook preInstall
@@ -28,9 +28,9 @@ stdenvNoCC.mkDerivation {
   '';
 
   meta = {
-    homepage = "https://developer.huawei.com/consumer/cn/design/resource/";
     description = "HarmonyOS Sans font";
-    platforms = lib.platforms.all;
+    homepage = "https://developer.huawei.com/consumer/cn/design/resource/";
     license = lib.licenses.unfree;
+    platforms = lib.platforms.all;
   };
 }

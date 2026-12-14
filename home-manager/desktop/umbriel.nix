@@ -68,6 +68,7 @@
       appearance = {
         blur = {
           brightness = 0.9;
+          client_requests = true;
           contrast = 1;
           enabled = true;
           noise = 0.02;
@@ -83,16 +84,16 @@
         prefer_no_csd = true;
         shadow = {
           enabled = true;
-          softness = 10;
           offset_x = 2;
           offset_y = 2;
+          softness = 10;
         };
       };
 
       colors = with config.lib.stylix.colors.withHashtag; {
         accent_primary = base0D;
         accent_secondary = base0A;
-        backdrop = base00;
+        backdrop = "#000000";
         background = base00;
         border = {
           focused = base0D;
@@ -296,27 +297,26 @@
       ];
 
       layout = {
-        gap = 6;
-        mode = "scrolling";
-
-        scrolling = {
-          default_extent_fraction = 0.5;
-          center_underfull_strip = true;
-        };
-
-        struts = {
-          left = 0;
-          right = 0;
-          top = 0;
-          bottom = 0;
-        };
-
         extent_presets = [
           0.25
           0.5
           0.75
           1.0
         ];
+        gap = 6;
+        mode = "scrolling";
+
+        scrolling = {
+          center_underfull_strip = true;
+          default_extent_fraction = 0.5;
+        };
+
+        struts = {
+          bottom = 0;
+          left = 0;
+          right = 0;
+          top = 0;
+        };
       };
 
       output = {

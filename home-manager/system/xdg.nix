@@ -1,25 +1,44 @@
 { lib, ... }:
 let
   apps = {
-    browser = "brave-origin.desktop";
+    audioPlayer = "mpv.desktop";
+    # browser = "brave-origin.desktop";
     # browser = "chromium-browser.desktop";
-    # browser = "firefox.desktop";
+    browser = "firefox.desktop";
+    discord = "vesktop.desktop";
     # editor = "dev.zed.Zed.desktop";
     # editor = "code.desktop";
     editor = "codium.desktop";
-    imageViewer = "imv-dir.desktop";
-    audioPlayer = "mpv.desktop";
-    videoPlayer = "mpv.desktop";
     fileManager = "yazi.desktop";
+    imageViewer = "imv-dir.desktop";
     officeSuite = "libreoffice.desktop";
     pdfViewer = "org.pwmt.zathura-pdf-mupdf.desktop";
     # terminal = "kitty.desktop";
     terminal = "com.mitchellh.ghostty.desktop";
-    discord = "vesktop.desktop";
+    videoPlayer = "mpv.desktop";
   };
 
   mimeTypes = {
-    text = [ "text/plain" ];
+    audio = [
+      "audio/aac"
+      "audio/mpeg"
+      "audio/ogg"
+      "audio/opus"
+      "audio/wav"
+      "audio/webm"
+      "audio/x-matroska"
+    ];
+
+    browser = [
+      "text/html"
+      "x-scheme-handler/about"
+      "x-scheme-handler/http"
+      "x-scheme-handler/https"
+      "x-scheme-handler/unknown"
+    ];
+
+    directory = [ "inode/directory" ];
+    discord = [ "x-scheme-handler/discord" ];
 
     image = [
       "image/bmp"
@@ -31,37 +50,6 @@ let
       "image/tiff"
       "image/vnd.microsoft.icon"
       "image/webp"
-    ];
-
-    audio = [
-      "audio/aac"
-      "audio/mpeg"
-      "audio/ogg"
-      "audio/opus"
-      "audio/wav"
-      "audio/webm"
-      "audio/x-matroska"
-    ];
-
-    video = [
-      "video/mp2t"
-      "video/mp4"
-      "video/mpeg"
-      "video/ogg"
-      "video/webm"
-      "video/x-flv"
-      "video/x-matroska"
-      "video/x-msvideo"
-    ];
-
-    directory = [ "inode/directory" ];
-
-    browser = [
-      "text/html"
-      "x-scheme-handler/about"
-      "x-scheme-handler/http"
-      "x-scheme-handler/https"
-      "x-scheme-handler/unknown"
     ];
 
     office = [
@@ -79,20 +67,31 @@ let
 
     pdf = [ "application/pdf" ];
     terminal = [ "terminal" ];
-    discord = [ "x-scheme-handler/discord" ];
+    text = [ "text/plain" ];
+
+    video = [
+      "video/mp2t"
+      "video/mp4"
+      "video/mpeg"
+      "video/ogg"
+      "video/webm"
+      "video/x-flv"
+      "video/x-matroska"
+      "video/x-msvideo"
+    ];
   };
 
   categoryToApp = {
-    text = apps.editor;
-    image = apps.imageViewer;
     audio = apps.audioPlayer;
-    video = apps.videoPlayer;
-    directory = apps.fileManager;
     browser = apps.browser;
+    directory = apps.fileManager;
+    discord = apps.discord;
+    image = apps.imageViewer;
     office = apps.officeSuite;
     pdf = apps.pdfViewer;
     terminal = apps.terminal;
-    discord = apps.discord;
+    text = apps.editor;
+    video = apps.videoPlayer;
   };
 
   buildAssociations = lib.listToAttrs (

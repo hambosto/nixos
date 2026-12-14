@@ -6,8 +6,8 @@
 }:
 {
   programs.helix = {
-    defaultEditor = true;
     enable = true;
+    defaultEditor = true;
     languages = {
       language = lib.mkMerge [
         [
@@ -111,12 +111,12 @@
           render = true;
         };
         lsp = {
+          enable = true;
           auto-signature-help = true;
           display-inlay-hints = true;
           display-messages = true;
           display-progress-messages = true;
           display-signature-help-docs = true;
-          enable = true;
           goto-reference-include-declaration = true;
           snippets = true;
         };

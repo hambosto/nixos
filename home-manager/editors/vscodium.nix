@@ -9,8 +9,52 @@
     enable = true;
     mutableExtensionsDir = false;
     profiles.default = {
+      extensions =
+        with pkgs.vscode-marketplace;
+        lib.flatten [
+          [
+            jnoortheen.nix-ide
+            # pkief.material-icon-theme
+            # mvllow.rose-pine
+            # jonathanharty.gruvbox-material-icon-theme
+            # enkia.tokyo-night
+            # flaviodelgrosso.vscode-monospace-theme
+            # jdinhlife.gruvbox
+
+            # catppuccin mocha with italic disabled
+            (catppuccin.catppuccin-vsc.override {
+              postPatch = ''
+                for f in themes/*.json; do
+                  sed -i -e 's/"fontStyle": "italic"/"fontStyle": ""/g' \
+                         -e 's/"fontStyle": "italic /"fontStyle": "/g' \
+                         -e 's/ italic"/"/g' "$f"
+                done
+                touch themes/.flag
+              '';
+            })
+
+            catppuccin.catppuccin-vsc-icons
+            # zhuangtongfa.material-theme
+            # kacperbiedka.one-candy-dark
+            # subframe7536.theme-maple
+          ]
+          (lib.optionals config.programs.bun.enable [ oven.bun-vscode ])
+          (lib.optionals config.programs.go.enable [ golang.go ])
+          (lib.optionals config.programs.rust.enable [
+            fill-labs.dependi
+            rust-lang.rust-analyzer
+            tamasfe.even-better-toml
+          ])
+          (lib.optionals config.programs.zig.enable [ ziglang.vscode-zig ])
+        ];
       userSettings = lib.mkMerge [
         {
+          "[toml]" = {
+            "editor.defaultFormatter" = null;
+            "editor.formatOnPaste" = false;
+            "editor.formatOnSave" = false;
+          };
+
           "breadcrumbs.enabled" = false;
           "chat.agent.enabled" = false;
           "chat.disableAIFeatures" = true;
@@ -83,25 +127,27 @@
           "window.titleBarStyle" = "native";
           "window.zoomLevel" = 0.5;
           "workbench.activityBar.location" = "hidden";
-          "workbench.editor.showTabs" = "single";
 
           # "workbench.colorTheme" = "Monospace Dark";
           # "workbench.colorTheme" = "Tokyo Night Light";
           # "workbench.colorTheme" = "Tokyo Night";
-          "workbench.colorTheme" = "Gruvbox Dark Hard";
+          # "workbench.colorTheme" = "Gruvbox Dark Hard";
           # "workbench.colorTheme" = "One Dark Pro Night Flat";
           # "workbench.colorTheme" = "One Candy";
-          # "workbench.colorTheme" = "Catppuccin Mocha";
+          "workbench.colorTheme" = "Catppuccin Mocha";
+
+          "workbench.editor.showTabs" = "single";
+
           # "workbench.colorTheme" = "Dark 2026";
           # "workbench.colorTheme" = "Rosé Pine (no italics)";
           # "workbench.colorTheme" = "Maple Dark";
 
           # "workbench.iconTheme" = "monospace-studio-icons";
           # "workbench.iconTheme" = "material-icon-theme";
-          "workbench.iconTheme" = "gruvbox-material-icon-theme";
-          # "workbench.iconTheme" = "catppuccin-mocha";
-          # "workbench.iconTheme" = "rose-pine-icons";
+          # "workbench.iconTheme" = "gruvbox-material-icon-theme";
+          "workbench.iconTheme" = "catppuccin-mocha";
 
+          # "workbench.iconTheme" = "rose-pine-icons";
           "workbench.secondarySideBar.defaultVisibility" = "hidden";
           "workbench.sideBar.location" = "right";
           "workbench.startupEditor" = "none";
@@ -112,20 +158,14 @@
           "workbench.tree.renderIndentGuides" = "none";
           "workbench.welcomePage.experimentalOnboarding" = false;
           "workbench.welcomePage.walkthroughs.openOnInstall" = false;
-
-          "[toml]" = {
-            "editor.defaultFormatter" = null;
-            "editor.formatOnSave" = false;
-            "editor.formatOnPaste" = false;
-          };
         }
 
         (lib.mkIf config.programs.bun.enable {
-          "bun.runtime" = lib.getExe pkgs.bun;
           "bun.debugTerminal.enabled" = true;
           "bun.debugTerminal.stopOnEntry" = false;
-          "bun.test.filePattern" = "**/*{.test.,.spec.,_test_,_spec_}{js,ts,tsx,jsx,mts,cts}";
+          "bun.runtime" = lib.getExe pkgs.bun;
           "bun.test.customScript" = "bun test";
+          "bun.test.filePattern" = "**/*{.test.,.spec.,_test_,_spec_}{js,ts,tsx,jsx,mts,cts}";
         })
 
         (lib.mkIf config.programs.go.enable {
@@ -167,33 +207,6 @@
           "zig.zls.path" = lib.getExe pkgs.zls;
         })
       ];
-
-      extensions =
-        with pkgs.vscode-marketplace;
-        lib.flatten [
-          [
-            jnoortheen.nix-ide
-            # pkief.material-icon-theme
-            # mvllow.rose-pine
-            jonathanharty.gruvbox-material-icon-theme
-            # enkia.tokyo-night
-            # flaviodelgrosso.vscode-monospace-theme
-            jdinhlife.gruvbox
-            # catppuccin.catppuccin-vsc
-            # catppuccin.catppuccin-vsc-icons
-            # zhuangtongfa.material-theme
-            # kacperbiedka.one-candy-dark
-            # subframe7536.theme-maple
-          ]
-          (lib.optionals config.programs.bun.enable [ oven.bun-vscode ])
-          (lib.optionals config.programs.go.enable [ golang.go ])
-          (lib.optionals config.programs.rust.enable [
-            fill-labs.dependi
-            rust-lang.rust-analyzer
-            tamasfe.even-better-toml
-          ])
-          (lib.optionals config.programs.zig.enable [ ziglang.vscode-zig ])
-        ];
     };
   };
 }

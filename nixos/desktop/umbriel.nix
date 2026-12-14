@@ -3,8 +3,8 @@
   programs.umbriel.enable = true;
 
   xdg.portal = {
-    configPackages = lib.mkForce [ config.programs.umbriel.portalPackage ];
     enable = lib.mkForce true;
+    configPackages = lib.mkForce [ config.programs.umbriel.portalPackage ];
     extraPortals = lib.mkForce [ config.programs.umbriel.portalPackage ];
   };
 }

@@ -3,51 +3,54 @@
   programs.noctalia = {
     enable = true;
     systemd.enable = true;
-    customPalettes.stylix.dark = with config.lib.stylix.colors.withHashtag; {
-      mPrimary = base0D;
-      mOnPrimary = base00;
-      mSecondary = base0E;
-      mOnSecondary = base00;
-      mTertiary = base0C;
-      mOnTertiary = base00;
-      mError = base08;
-      mOnError = base00;
-      mSurface = base00;
-      mOnSurface = base05;
-      mHover = base0C;
-      mOnHover = base00;
-      mSurfaceVariant = base01;
-      mOnSurfaceVariant = base04;
-      mOutline = base03;
-      mShadow = base00;
-      terminal = {
-        foreground = base05;
-        background = base00;
-        cursor = base05;
-        cursorText = base00;
-        selectionFg = base05;
-        selectionBg = base02;
-        normal = {
-          black = base00;
-          red = base08;
-          green = base0B;
-          yellow = base0A;
-          blue = base0D;
-          magenta = base0E;
-          cyan = base0C;
-          white = base05;
+    customPalettes.stylix = {
+      base = "Stylix";
+      dark = with config.lib.stylix.colors.withHashtag; {
+        error = base08;
+        hover = base02;
+        on_error = base00;
+        on_hover = base05;
+        on_primary = base00;
+        on_secondary = base00;
+        on_surface = base05;
+        on_surface_variant = base04;
+        on_tertiary = base00;
+        outline_variant = base03;
+        primary = base0D;
+        secondary = base0E;
+        surface = base00;
+        surface_container = base01;
+        terminal = {
+          background = base00;
+          bright = {
+            black = base03;
+            blue = base0D;
+            cyan = base0C;
+            green = base0B;
+            magenta = base0E;
+            red = base08;
+            white = base07;
+            yellow = base0A;
+          };
+          cursor = base05;
+          cursor_text = base00;
+          foreground = base05;
+          normal = {
+            black = base00;
+            blue = base0D;
+            cyan = base0C;
+            green = base0B;
+            magenta = base0E;
+            red = base08;
+            white = base05;
+            yellow = base0A;
+          };
+          selection_bg = base02;
+          selection_fg = base05;
         };
-        bright = {
-          black = base03;
-          red = base08;
-          green = base0B;
-          yellow = base0A;
-          blue = base0D;
-          magenta = base0E;
-          cyan = base0C;
-          white = base07;
-        };
+        tertiary = base0C;
       };
+      version = 2;
     };
     settings = {
       audio.enable_sounds = true;
@@ -85,11 +88,6 @@
       desktop_widgets.enabled = false;
       dock.background_opacity = config.stylix.opacity.desktop;
       idle = {
-        behavior_order = [
-          "screen-off"
-          "lock-and-suspend"
-          "lock"
-        ];
         behavior = {
           lock = {
             action = "lock";
@@ -107,6 +105,11 @@
             timeout = 660;
           };
         };
+        behavior_order = [
+          "screen-off"
+          "lock-and-suspend"
+          "lock"
+        ];
       };
       location.address = "Malang, Indonesia";
       lockscreen = {
@@ -228,11 +231,16 @@
         source = "custom";
       };
       wallpaper = {
-        enabled = true;
         default = {
           path = config.stylix.image;
         };
+        enabled = true;
         fill_color = "on_primary";
+        transition = [
+          "crt"
+          "melt"
+          "pixel"
+        ];
         transition_on_startup = true;
       };
       widget = {

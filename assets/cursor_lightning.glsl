@@ -2,8 +2,8 @@
 // Draws a brief, jagged bolt from the previous cursor position to the current one.
 
 // -- CONFIGURATION --
-const vec3 BOLT_COLOR = vec3(1.00, 0.82, 0.72);
-const vec3 GLOW_COLOR = vec3(0.74, 0.00, 0.00);
+const vec3 BOLT_COLOR = vec3(0.961, 0.878, 0.863); // Rosewater #f5e0dc
+const vec3 GLOW_COLOR = vec3(0.953, 0.545, 0.659); // Red #f38ba8
 const float DURATION = 0.14;              // lifetime of each zap, in seconds
 const float THRESHOLD_MIN_DISTANCE = 1.5; // cursor widths before a zap is drawn
 const float JAGGEDNESS = 0.085;           // sideways displacement relative to bolt length
