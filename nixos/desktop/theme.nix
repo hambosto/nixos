@@ -6,22 +6,22 @@
   stylix = {
     enable = true;
     base16Scheme = {
-      base00 = "#1e1e2e";
-      base01 = "#181825";
-      base02 = "#313244";
-      base03 = "#45475a";
-      base04 = "#585b70";
-      base05 = "#cdd6f4";
-      base06 = "#f5e0dc";
-      base07 = "#b4befe";
-      base08 = "#f38ba8";
-      base09 = "#fab387";
-      base0A = "#f9e2af";
-      base0B = "#a6e3a1";
-      base0C = "#94e2d5";
-      base0D = "#89b4fa";
-      base0E = "#cba6f7";
-      base0F = "#f2cdcd";
+      base00 = "#081421";
+      base01 = "#0F2233";
+      base02 = "#1B3045";
+      base03 = "#35495D";
+      base04 = "#8197A8";
+      base05 = "#C7D5DF";
+      base06 = "#DCE7EF";
+      base07 = "#F4F8FB";
+      base08 = "#D47770";
+      base09 = "#D88C5C";
+      base0A = "#F0B65F";
+      base0B = "#A0B58C";
+      base0C = "#77B8C9";
+      base0D = "#65A9D2";
+      base0E = "#B39AB3";
+      base0F = "#A56F56";
     };
     cursor = {
       name = "Bibata-Modern-Ice";
@@ -59,7 +59,7 @@
       light = "Colloid-Light";
       package = pkgs.colloid-icon-theme;
     };
-    image = ../../assets/traffic-light.png;
+    image = ../../assets/japan.png;
     opacity = {
       applications = 0.7;
       desktop = 0.7;

@@ -1,5 +1,6 @@
 {
-  virtualisation.docker.rootless.enable = false;
-  virtualisation.docker.rootless.setSocketVariable = true;
+
+  virtualisation.docker.enable = false;
+  virtualisation.docker.enableOnBoot = false;
   virtualisation.vmware.host.enable = false;
 }

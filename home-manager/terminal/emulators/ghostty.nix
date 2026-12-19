@@ -3,6 +3,8 @@
   programs.ghostty = {
     enable = true;
     enableFishIntegration = true;
+    installBatSyntax = false;
+    systemd.enable = true;
     settings = {
       adjust-box-thickness = 1;
       adjust-cursor-thickness = 1;

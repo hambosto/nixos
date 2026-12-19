@@ -1,97 +1,161 @@
 {
   lib,
-  stdenv,
-  fetchurl,
-  dpkg,
-  asar,
   autoPatchelfHook,
-  makeWrapper,
+  cacert,
   copyDesktopItems,
+  electron_45,
+  fetchFromGitHub,
+  fetchurl,
   makeDesktopItem,
-  electron,
+  makeWrapper,
+  nodejs,
+  stdenv,
+  stdenvNoCC,
   vulkan-loader,
+  writableTmpDirAsHomeHook,
 }:
+let
+  version = "1.3.5";
 
-stdenv.mkDerivation (finalAttrs: {
-  pname = "meetingly";
-  version = "1.3.4";
-
-  src = fetchurl {
-    hash = "sha256-Rl/9uEqf1R8ItWz0+rSuugytPcEOo4S1Q7wcy6GB+aQ=";
-    url = "https://meetinglyai.com/download/Meetingly-${finalAttrs.version}-amd64.deb";
+  src = fetchFromGitHub {
+    owner = "iskandaryv";
+    repo = "meetingly-ai";
+    rev = "v${version}";
+    hash = "sha256-CXZH3U+K4RNWo3XK+kGpEsxF4NRXjEHKRVcnJq1EGM4=";
   };
 
+  transcribeSrc = fetchurl {
+    url = "https://github.com/handy-computer/transcribe.cpp/releases/download/v0.2.4/transcribe-native-0.2.4-linux-x86_64-cpu-vulkan.tar.gz";
+    hash = "sha256-KLIqUjoltB1Z/5EUe29581MwZjySwi5IPRXW9NwM/Jo=";
+  };
+
+  nodeModules = stdenvNoCC.mkDerivation {
+    pname = "meetingly-modules";
+    inherit src version;
+
+    nativeBuildInputs = [
+      nodejs
+      writableTmpDirAsHomeHook
+    ];
+
+    env = {
+      NODE_EXTRA_CA_CERTS = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+      SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+    };
+
+    dontConfigure = true;
+    dontFixup = true;
+
+    buildPhase = ''
+      runHook preBuild
+      cd app
+      npm ci --ignore-scripts --no-audit --no-fund
+      runHook postBuild
+    '';
+
+    installPhase = ''
+      runHook preInstall
+      cp -R ./node_modules $out
+      runHook postInstall
+    '';
+
+    outputHashAlgo = "sha256";
+    outputHashMode = "recursive";
+    outputHash = "sha256-Ac54TkCxUuuljeHXx3Tv40YK4zFJrpHSOgc7BWbMZq0=";
+  };
+in
+stdenv.mkDerivation (finalAttrs: {
+  pname = "meetingly";
+  inherit version src;
+
+  __structuredAttrs = true;
+  sourceRoot = "${finalAttrs.src.name}/app";
+
+  patches = [ ../patches/meetingly.patch ];
+
   nativeBuildInputs = [
-    dpkg
-    asar
+    nodejs
     autoPatchelfHook
     makeWrapper
     copyDesktopItems
   ];
 
   buildInputs = [
-    stdenv.cc.cc.lib
+    (lib.getLib stdenv.cc.cc)
     vulkan-loader
   ];
 
-  runtimeDependencies = [
-    vulkan-loader
+  desktopItems = [
+    (makeDesktopItem {
+      name = "meetingly";
+      desktopName = "Meetingly";
+      genericName = "Meeting Assistant";
+      comment = "AI assistant for meetings and interviews";
+      exec = "meetingly %U";
+      icon = "meetingly";
+      startupWMClass = "Meetingly";
+      categories = [
+        "Office"
+        "AudioVideo"
+      ];
+    })
   ];
 
-  dontBuild = true;
-  dontConfigure = true;
-  dontStrip = true;
+  configurePhase = ''
+    runHook preConfigure
+    cp -R ${nodeModules} node_modules
+    runHook postConfigure
+  '';
 
-  unpackPhase = ''
-    runHook preUnpack
-    dpkg-deb -x $src .
-    runHook postUnpack
+  preBuild = ''
+    cp -r ${electron_45.dist} electron-dist
+    chmod -R u+w electron-dist
+
+    mkdir -p vendor/transcribe/linux-x64 tmp-transcribe
+    tar xzf ${transcribeSrc} -C tmp-transcribe
+    cp -a tmp-transcribe/*/. vendor/transcribe/linux-x64/
+  '';
+
+  buildPhase = ''
+    runHook preBuild
+
+    node node_modules/vite/bin/vite.js build
+
+    node node_modules/electron-builder/out/cli/cli.js \
+      --linux --dir --x64 \
+      -c.electronDist=electron-dist \
+      -c.electronVersion=${electron_45.version} \
+      -c.npmRebuild=false
+
+    runHook postBuild
   '';
 
   installPhase = ''
     runHook preInstall
 
-    res=opt/Meetingly/resources
-    app=$out/lib/meetingly
+    mkdir -p $out/opt/Meetingly
+    cp -r release/linux-unpacked/resources/. $out/opt/Meetingly/resources/
 
-    mkdir -p $app/build $app/vendor/transcribe $out/lib/transcribe $out/share
+    koffi=$out/opt/Meetingly/resources/app.asar.unpacked/node_modules/koffi/build/koffi
+    if [ -d "$koffi" ]; then
+      for d in "$koffi"/*; do
+        [[ $d == */linux_x64 ]] || rm -rf "$d"
+      done
+    fi
 
-    asar extract $res/app.asar $app
-
-    cp -a $res/transcribe/. $out/lib/transcribe/
-    ln -s $out/lib/transcribe $app/vendor/transcribe/linux-x64
-    cp $res/tray.png $app/build/tray.png
-
-    for d in $app/node_modules/koffi/build/koffi/*; do
-      [[ $d == */linux_x64 ]] || rm -r "$d"
-    done
-
-    install -Dm644 usr/share/icons/hicolor/1024x1024/apps/meetingly.png \
+    install -Dm644 build/icon-1024.png \
       $out/share/icons/hicolor/512x512/apps/meetingly.png
-
-    makeWrapper ${lib.getExe electron} $out/bin/meetingly \
-      --add-flags $app \
-      --add-flags "--ozone-platform-hint=auto" \
-      --add-flags "--password-store=gnome-libsecret"
 
     runHook postInstall
   '';
 
-  desktopItems = [
-    (makeDesktopItem {
-      categories = [
-        "Office"
-        "AudioVideo"
-      ];
-      comment = "AI assistant for meetings and interviews";
-      desktopName = "Meetingly";
-      exec = "meetingly %U";
-      genericName = "Meeting Assistant";
-      icon = "meetingly";
-      name = "meetingly";
-      startupWMClass = "Meetingly";
-    })
-  ];
+  postFixup = ''
+    makeWrapper ${electron_45}/bin/electron $out/bin/meetingly \
+      --add-flags $out/opt/Meetingly/resources/app.asar \
+      --add-flags "--ozone-platform-hint=auto" \
+      --add-flags "--password-store=gnome-libsecret" \
+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ vulkan-loader ]}"
+  '';
 
   meta = {
     description = "AI assistant for live meetings and interviews";
@@ -99,6 +163,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.asl20;
     mainProgram = "meetingly";
     platforms = [ "x86_64-linux" ];
-    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+    sourceProvenance = [ lib.sourceTypes.fromSource ];
   };
 })

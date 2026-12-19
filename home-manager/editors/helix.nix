@@ -70,7 +70,18 @@
       ];
 
       language-server = lib.mkMerge [
-        { nixd.command = lib.getExe pkgs.nixd; }
+        {
+          nixd = {
+            command = lib.getExe pkgs.nixd;
+            config.nixd = {
+              nixpkgs.expr = "import (builtins.getFlake \"/home/ilham/.config/nixos\").inputs.nixpkgs { }";
+              options = {
+                home-manager.expr = "(builtins.getFlake \"/home/ilham/.config/nixos\").nixosConfigurations.vivobook-m1403qa.options.home-manager.users.type.getSubOptions []";
+                nixos.expr = "(builtins.getFlake \"/home/ilham/.config/nixos\").nixosConfigurations.vivobook-m1403qa.options";
+              };
+            };
+          };
+        }
         (lib.mkIf config.programs.gcc.enable {
           clangd.command = lib.getExe' pkgs.clang-tools "clangd";
         })
@@ -89,7 +100,7 @@
       editor = {
         color-modes = true;
         completion-replace = true;
-        completion-timeout = 1;
+        completion-timeout = 1000; # ms; nixd warm completion takes >1ms
         cursor-shape = {
           insert = "bar";
           normal = "block";

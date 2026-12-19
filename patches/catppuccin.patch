@@ -1,0 +1,1000 @@
+--- a/themes/frappe.json
++++ b/themes/frappe.json
+@@ -635,11 +635,11 @@
+     },
+     "enum:haskell": {
+       "foreground": "#e5c890",
+-      "fontStyle": "italic"
++      "fontStyle": ""
+     },
+     "type:haskell": {
+       "foreground": "#e5c890",
+-      "fontStyle": "italic"
++      "fontStyle": ""
+     },
+     "class:haskell": {
+       "foreground": "#e5c890",
+@@ -651,7 +651,7 @@
+     },
+     "property:haskell": {
+       "foreground": "#babbf1",
+-      "fontStyle": "italic"
++      "fontStyle": ""
+     },
+     "macro:haskell": {
+       "foreground": "#8caaee",
+@@ -686,7 +686,7 @@
+     },
+     "text.emph": {
+       "foreground": "#e78284",
+-      "fontStyle": "italic"
++      "fontStyle": ""
+     },
+     "text.strong": {
+       "foreground": "#e78284",
+@@ -728,7 +728,7 @@
+       ],
+       "settings": {
+         "foreground": "#949cbb",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -808,7 +808,7 @@
+       ],
+       "settings": {
+         "foreground": "#8caaee",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -822,7 +822,7 @@
+       ],
+       "settings": {
+         "foreground": "#e5c890",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -830,7 +830,7 @@
+       "scope": "entity.name.enum",
+       "settings": {
+         "foreground": "#e5c890",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -860,7 +860,7 @@
+       ],
+       "settings": {
+         "foreground": "#e5c890",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -883,7 +883,7 @@
+       ],
+       "settings": {
+         "foreground": "#ea999c",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1310,7 +1310,7 @@
+       ],
+       "settings": {
+         "foreground": "#e5c890",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1394,7 +1394,7 @@
+       ],
+       "settings": {
+         "foreground": "#babbf1",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1675,7 +1675,7 @@
+       "scope": "punctuation.decorator.ts",
+       "settings": {
+         "foreground": "#8caaee",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1701,7 +1701,7 @@
+       "scope": "support.function.macro.julia",
+       "settings": {
+         "foreground": "#81c8be",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1861,7 +1861,7 @@
+       "scope": "markup.italic",
+       "settings": {
+         "foreground": "#e78284",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2054,7 +2054,7 @@
+       ],
+       "settings": {
+         "foreground": "#99d1db",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2065,7 +2065,7 @@
+       ],
+       "settings": {
+         "foreground": "#e78284",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2112,7 +2112,7 @@
+       ],
+       "settings": {
+         "foreground": "#ef9f76",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2156,7 +2156,7 @@
+       ],
+       "settings": {
+         "foreground": "#ea999c",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2164,7 +2164,7 @@
+       "scope": "storage.type.string.python",
+       "settings": {
+         "foreground": "#a6d189",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2278,7 +2278,7 @@
+       ],
+       "settings": {
+         "foreground": "#e5c890",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2331,7 +2331,7 @@
+       "scope": "entity.name.impl.rust",
+       "settings": {
+         "foreground": "#e5c890",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2346,7 +2346,7 @@
+       "scope": "entity.name.trait.rust",
+       "settings": {
+         "foreground": "#e5c890",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2379,7 +2379,7 @@
+       ],
+       "settings": {
+         "foreground": "#8caaee",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2390,7 +2390,7 @@
+       ],
+       "settings": {
+         "foreground": "#8caaee",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2472,7 +2472,7 @@
+       ],
+       "settings": {
+         "foreground": "#f4b8e4",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2480,7 +2480,7 @@
+       "scope": "comment.line.shebang constant.language",
+       "settings": {
+         "foreground": "#81c8be",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2500,7 +2500,7 @@
+       "scope": "meta.string meta.interpolation.parameter.shell variable.other.readwrite",
+       "settings": {
+         "foreground": "#ef9f76",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+--- a/themes/latte.json
++++ b/themes/latte.json
+@@ -635,11 +635,11 @@
+     },
+     "enum:haskell": {
+       "foreground": "#df8e1d",
+-      "fontStyle": "italic"
++      "fontStyle": ""
+     },
+     "type:haskell": {
+       "foreground": "#df8e1d",
+-      "fontStyle": "italic"
++      "fontStyle": ""
+     },
+     "class:haskell": {
+       "foreground": "#df8e1d",
+@@ -651,7 +651,7 @@
+     },
+     "property:haskell": {
+       "foreground": "#7287fd",
+-      "fontStyle": "italic"
++      "fontStyle": ""
+     },
+     "macro:haskell": {
+       "foreground": "#1e66f5",
+@@ -686,7 +686,7 @@
+     },
+     "text.emph": {
+       "foreground": "#d20f39",
+-      "fontStyle": "italic"
++      "fontStyle": ""
+     },
+     "text.strong": {
+       "foreground": "#d20f39",
+@@ -728,7 +728,7 @@
+       ],
+       "settings": {
+         "foreground": "#7c7f93",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -808,7 +808,7 @@
+       ],
+       "settings": {
+         "foreground": "#1e66f5",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -822,7 +822,7 @@
+       ],
+       "settings": {
+         "foreground": "#df8e1d",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -830,7 +830,7 @@
+       "scope": "entity.name.enum",
+       "settings": {
+         "foreground": "#df8e1d",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -860,7 +860,7 @@
+       ],
+       "settings": {
+         "foreground": "#df8e1d",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -883,7 +883,7 @@
+       ],
+       "settings": {
+         "foreground": "#e64553",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1310,7 +1310,7 @@
+       ],
+       "settings": {
+         "foreground": "#df8e1d",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1394,7 +1394,7 @@
+       ],
+       "settings": {
+         "foreground": "#7287fd",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1675,7 +1675,7 @@
+       "scope": "punctuation.decorator.ts",
+       "settings": {
+         "foreground": "#1e66f5",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1701,7 +1701,7 @@
+       "scope": "support.function.macro.julia",
+       "settings": {
+         "foreground": "#179299",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1861,7 +1861,7 @@
+       "scope": "markup.italic",
+       "settings": {
+         "foreground": "#d20f39",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2054,7 +2054,7 @@
+       ],
+       "settings": {
+         "foreground": "#04a5e5",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2065,7 +2065,7 @@
+       ],
+       "settings": {
+         "foreground": "#d20f39",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2112,7 +2112,7 @@
+       ],
+       "settings": {
+         "foreground": "#fe640b",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2156,7 +2156,7 @@
+       ],
+       "settings": {
+         "foreground": "#e64553",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2164,7 +2164,7 @@
+       "scope": "storage.type.string.python",
+       "settings": {
+         "foreground": "#40a02b",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2278,7 +2278,7 @@
+       ],
+       "settings": {
+         "foreground": "#df8e1d",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2331,7 +2331,7 @@
+       "scope": "entity.name.impl.rust",
+       "settings": {
+         "foreground": "#df8e1d",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2346,7 +2346,7 @@
+       "scope": "entity.name.trait.rust",
+       "settings": {
+         "foreground": "#df8e1d",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2379,7 +2379,7 @@
+       ],
+       "settings": {
+         "foreground": "#1e66f5",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2390,7 +2390,7 @@
+       ],
+       "settings": {
+         "foreground": "#1e66f5",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2472,7 +2472,7 @@
+       ],
+       "settings": {
+         "foreground": "#ea76cb",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2480,7 +2480,7 @@
+       "scope": "comment.line.shebang constant.language",
+       "settings": {
+         "foreground": "#179299",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2500,7 +2500,7 @@
+       "scope": "meta.string meta.interpolation.parameter.shell variable.other.readwrite",
+       "settings": {
+         "foreground": "#fe640b",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+--- a/themes/macchiato.json
++++ b/themes/macchiato.json
+@@ -635,11 +635,11 @@
+     },
+     "enum:haskell": {
+       "foreground": "#eed49f",
+-      "fontStyle": "italic"
++      "fontStyle": ""
+     },
+     "type:haskell": {
+       "foreground": "#eed49f",
+-      "fontStyle": "italic"
++      "fontStyle": ""
+     },
+     "class:haskell": {
+       "foreground": "#eed49f",
+@@ -651,7 +651,7 @@
+     },
+     "property:haskell": {
+       "foreground": "#b7bdf8",
+-      "fontStyle": "italic"
++      "fontStyle": ""
+     },
+     "macro:haskell": {
+       "foreground": "#8aadf4",
+@@ -686,7 +686,7 @@
+     },
+     "text.emph": {
+       "foreground": "#ed8796",
+-      "fontStyle": "italic"
++      "fontStyle": ""
+     },
+     "text.strong": {
+       "foreground": "#ed8796",
+@@ -728,7 +728,7 @@
+       ],
+       "settings": {
+         "foreground": "#939ab7",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -808,7 +808,7 @@
+       ],
+       "settings": {
+         "foreground": "#8aadf4",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -822,7 +822,7 @@
+       ],
+       "settings": {
+         "foreground": "#eed49f",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -830,7 +830,7 @@
+       "scope": "entity.name.enum",
+       "settings": {
+         "foreground": "#eed49f",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -860,7 +860,7 @@
+       ],
+       "settings": {
+         "foreground": "#eed49f",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -883,7 +883,7 @@
+       ],
+       "settings": {
+         "foreground": "#ee99a0",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1310,7 +1310,7 @@
+       ],
+       "settings": {
+         "foreground": "#eed49f",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1394,7 +1394,7 @@
+       ],
+       "settings": {
+         "foreground": "#b7bdf8",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1675,7 +1675,7 @@
+       "scope": "punctuation.decorator.ts",
+       "settings": {
+         "foreground": "#8aadf4",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1701,7 +1701,7 @@
+       "scope": "support.function.macro.julia",
+       "settings": {
+         "foreground": "#8bd5ca",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1861,7 +1861,7 @@
+       "scope": "markup.italic",
+       "settings": {
+         "foreground": "#ed8796",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2054,7 +2054,7 @@
+       ],
+       "settings": {
+         "foreground": "#91d7e3",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2065,7 +2065,7 @@
+       ],
+       "settings": {
+         "foreground": "#ed8796",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2112,7 +2112,7 @@
+       ],
+       "settings": {
+         "foreground": "#f5a97f",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2156,7 +2156,7 @@
+       ],
+       "settings": {
+         "foreground": "#ee99a0",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2164,7 +2164,7 @@
+       "scope": "storage.type.string.python",
+       "settings": {
+         "foreground": "#a6da95",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2278,7 +2278,7 @@
+       ],
+       "settings": {
+         "foreground": "#eed49f",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2331,7 +2331,7 @@
+       "scope": "entity.name.impl.rust",
+       "settings": {
+         "foreground": "#eed49f",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2346,7 +2346,7 @@
+       "scope": "entity.name.trait.rust",
+       "settings": {
+         "foreground": "#eed49f",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2379,7 +2379,7 @@
+       ],
+       "settings": {
+         "foreground": "#8aadf4",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2390,7 +2390,7 @@
+       ],
+       "settings": {
+         "foreground": "#8aadf4",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2472,7 +2472,7 @@
+       ],
+       "settings": {
+         "foreground": "#f5bde6",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2480,7 +2480,7 @@
+       "scope": "comment.line.shebang constant.language",
+       "settings": {
+         "foreground": "#8bd5ca",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2500,7 +2500,7 @@
+       "scope": "meta.string meta.interpolation.parameter.shell variable.other.readwrite",
+       "settings": {
+         "foreground": "#f5a97f",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+--- a/themes/mocha.json
++++ b/themes/mocha.json
+@@ -635,11 +635,11 @@
+     },
+     "enum:haskell": {
+       "foreground": "#f9e2af",
+-      "fontStyle": "italic"
++      "fontStyle": ""
+     },
+     "type:haskell": {
+       "foreground": "#f9e2af",
+-      "fontStyle": "italic"
++      "fontStyle": ""
+     },
+     "class:haskell": {
+       "foreground": "#f9e2af",
+@@ -651,7 +651,7 @@
+     },
+     "property:haskell": {
+       "foreground": "#b4befe",
+-      "fontStyle": "italic"
++      "fontStyle": ""
+     },
+     "macro:haskell": {
+       "foreground": "#89b4fa",
+@@ -686,7 +686,7 @@
+     },
+     "text.emph": {
+       "foreground": "#f38ba8",
+-      "fontStyle": "italic"
++      "fontStyle": ""
+     },
+     "text.strong": {
+       "foreground": "#f38ba8",
+@@ -728,7 +728,7 @@
+       ],
+       "settings": {
+         "foreground": "#9399b2",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -808,7 +808,7 @@
+       ],
+       "settings": {
+         "foreground": "#89b4fa",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -822,7 +822,7 @@
+       ],
+       "settings": {
+         "foreground": "#f9e2af",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -830,7 +830,7 @@
+       "scope": "entity.name.enum",
+       "settings": {
+         "foreground": "#f9e2af",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -860,7 +860,7 @@
+       ],
+       "settings": {
+         "foreground": "#f9e2af",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -883,7 +883,7 @@
+       ],
+       "settings": {
+         "foreground": "#eba0ac",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1310,7 +1310,7 @@
+       ],
+       "settings": {
+         "foreground": "#f9e2af",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1394,7 +1394,7 @@
+       ],
+       "settings": {
+         "foreground": "#b4befe",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1675,7 +1675,7 @@
+       "scope": "punctuation.decorator.ts",
+       "settings": {
+         "foreground": "#89b4fa",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1701,7 +1701,7 @@
+       "scope": "support.function.macro.julia",
+       "settings": {
+         "foreground": "#94e2d5",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -1861,7 +1861,7 @@
+       "scope": "markup.italic",
+       "settings": {
+         "foreground": "#f38ba8",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2054,7 +2054,7 @@
+       ],
+       "settings": {
+         "foreground": "#89dceb",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2065,7 +2065,7 @@
+       ],
+       "settings": {
+         "foreground": "#f38ba8",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2112,7 +2112,7 @@
+       ],
+       "settings": {
+         "foreground": "#fab387",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2156,7 +2156,7 @@
+       ],
+       "settings": {
+         "foreground": "#eba0ac",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2164,7 +2164,7 @@
+       "scope": "storage.type.string.python",
+       "settings": {
+         "foreground": "#a6e3a1",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2278,7 +2278,7 @@
+       ],
+       "settings": {
+         "foreground": "#f9e2af",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2331,7 +2331,7 @@
+       "scope": "entity.name.impl.rust",
+       "settings": {
+         "foreground": "#f9e2af",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2346,7 +2346,7 @@
+       "scope": "entity.name.trait.rust",
+       "settings": {
+         "foreground": "#f9e2af",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2379,7 +2379,7 @@
+       ],
+       "settings": {
+         "foreground": "#89b4fa",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2390,7 +2390,7 @@
+       ],
+       "settings": {
+         "foreground": "#89b4fa",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2472,7 +2472,7 @@
+       ],
+       "settings": {
+         "foreground": "#f5c2e7",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2480,7 +2480,7 @@
+       "scope": "comment.line.shebang constant.language",
+       "settings": {
+         "foreground": "#94e2d5",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {
+@@ -2500,7 +2500,7 @@
+       "scope": "meta.string meta.interpolation.parameter.shell variable.other.readwrite",
+       "settings": {
+         "foreground": "#fab387",
+-        "fontStyle": "italic"
++        "fontStyle": ""
+       }
+     },
+     {

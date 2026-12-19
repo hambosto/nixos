@@ -5,16 +5,16 @@
 }:
 rustPlatform.buildRustPackage {
   pname = "freepi-bridge";
-  version = "unstable-2026-11-30";
+  version = "unstable-2026-12-13";
 
   src = fetchFromGitHub {
     owner = "ihsan-ramadhan";
     repo = "freepi-bridge";
-    rev = "4082cf2218683f120dd8d45f20dae6d9a3a324e0";
-    sha256 = "sha256-ai7ZqmLbGNtVXn1yRvm8K9YOSJufcuZfrzvn8cYAxdA=";
+    rev = "a2042b9219b53746c3de5b9d94f57724b1d5634e";
+    sha256 = "sha256-m+qfAiR75jU3xWBb4bwjcKpTROXi9ucyvXWVGWhVwF8=";
   };
 
-  cargoHash = "sha256-2DSpLIzTgNsh8t1MMG++K18u05MtPPzoARcKG/hOpts=";
+  cargoHash = "sha256-X3Y7Uawnbw8IhPu6e5GP94YtKmf3yv1uBqgwp3Krzbg=";
 
   doCheck = false;
 

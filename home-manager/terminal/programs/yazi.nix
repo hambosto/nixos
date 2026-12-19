@@ -90,10 +90,6 @@
       };
       mount = pkgs.yaziPlugins.mount;
       smart-filter = pkgs.yaziPlugins.smart-filter;
-      starship = {
-        package = pkgs.yaziPlugins.starship;
-        setup = true;
-      };
       toggle-pane = pkgs.yaziPlugins.toggle-pane;
     };
 

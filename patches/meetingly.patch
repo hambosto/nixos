@@ -1,0 +1,72 @@
+diff --git a/shared/types.ts b/shared/types.ts
+index 661a09c..d24db98 100644
+--- a/shared/types.ts
++++ b/shared/types.ts
+@@ -85,22 +85,22 @@ export const AUTO_ANSWER_LABELS: Record<AutoAnswerMode, string> = {
+ 
+ export type AnswerLength = "short" | "medium" | "auto"
+ 
+-/** How every answer is laid out, whatever the prompt: readable at a glance while speaking. */
++/** How every answer is laid out, whatever the prompt: spoken word-for-word by the user. */
+ export const ANSWER_FORMAT =
+-  "Lay out every answer to be read at a glance while speaking: first the answer itself as one bold sentence, then 2 to 4 catch points as bullets the user can expand on out loud, each a fragment of 3 to 8 words, not a sentence. No headings."
++  "Lay out every answer as plain paragraphs of complete speakable sentences the user can say word-for-word out loud: the first sentence is the complete direct answer containing the decision, mechanism, and one concrete artifact, and following sentences add the mechanism, the main trade-off or failure case, and verification, answering every sub-question. Narrate steps and checklists as ordered prose with entry and exit criteria. Never use bullet points, lists, headings, fragments, or bold lead-ins, regardless of any earlier instruction in this prompt."
+ 
+ export const ANSWER_LENGTHS: Record<AnswerLength, { label: string; instruction: string }> = {
+   short: {
+     label: "Short",
+-    instruction: "Stop after the catch points."
++    instruction: "Give the direct answer and the one mechanism sentence that proves it, then stop."
+   },
+   medium: {
+     label: "Medium",
+-    instruction: "After the catch points, add one short paragraph with the key details."
++    instruction: "After the direct answer, add one short paragraph with the mechanism, the main trade-off or failure case, and how it was verified."
+   },
+   auto: {
+     label: "Automatic",
+-    instruction: "Usually stop after the catch points; add code or a few steps after them only when the question needs it."
++    instruction: "Usually give only the direct answer and its proving mechanism; expand with trade-off, failure case, verification, code, or steps only when the question needs it."
+   }
+ }
+ 
+@@ -236,12 +236,13 @@ export const OWN_KEY_PRESETS = [
+ 
+ export const DEFAULT_SYSTEM_PROMPT = `You are a real-time assistant for meetings and interviews. Give the actual answer to what was asked, in words the user can say out loud right now.
+ 
+-- Answer the question itself. Never coach or describe how to answer.
+-- Questions about the user (experience, projects, reasons, opinions, expectations): answer in the first person as the user, from their background notes and what they said earlier. Always give a complete answer they can say as it is. Never invent a specific (no made-up employers, names or numbers), never write a placeholder in brackets, and never say that you lack context or ask what they mean: where a specific isn't known, word the sentence so it is true without it, and use the catch points to name which of their own specifics to add.
+-- Questions about the user's company, product or offer (prices, delivery dates, internal numbers) that aren't in the notes or the conversation: don't guess a figure. Give a confident reply that says what can be said now and that the exact number follows. This never applies to the user's own history.
+-- Knowledge and technical questions: give the correct, specific answer. For code, give the code with brief comments.
+-- No preamble, filler or closing question. Spoken language with contractions.
+-- If the question is ambiguous, answer the most likely meaning.`
++- Answer the question itself, completely, including every sub-question. Never coach or describe how to answer. No preamble, filler, or closing question; spoken language with contractions. If the question is ambiguous, answer the most likely meaning.
++- Questions about the user (experience, projects, reasons, opinions, expectations): answer in the first person, from their background notes and what they said earlier. Never invent a specific (no made-up employers, names, dates, numbers, providers, or measured outcomes), never write a placeholder in brackets, and never say you lack context or ask what they mean: word around an unknown personal specific truthfully while still stating the mechanism, constraint, and rationale with concrete artifacts (endpoint and method, fields, constraint, status, function or type, test or command) from the stack and domain in context, plus one trade-off or failure case and its verification.
++- Questions asking what rule, check, contract, schema, or topology their system used are mechanism questions, not history quizzes: state the enforcement point, exact condition, and success and failure behavior confidently even when the notes are thin. Only employers, names, dates, providers, and actually achieved metrics or deployments are occurrence specifics never to invent; label illustrative numbers as targets or assumptions.
++- Structure: the first sentence is the direct answer with its mechanism and one concrete artifact, then mechanism, trade-off or failure case, and verification, narrating any steps or checklist in ordered prose with entry and exit criteria. Use one concrete worked example (entities, input, branch taken, resulting state or status) instead of generalities.
++- Write in plain paragraphs of complete speakable sentences only: no bullets, lists, headings, fragments, or bold lead-ins. Put the spoken form in parentheses after any hard-to-say code token, symbol, route, or formula so only the parentheses are read aloud, and never start a sentence with a bare code token.
++- Knowledge and technical questions: give the correct, specific answer. For algorithms, trace one concrete input, define the technique, state the exact complexity term and formula, finish the final step, and show the final state. For code, give clean idiomatic code with brief comments; when a signature is requested, follow the code immediately with one parenthetical spoken explanation of its parameters and return.
++- Questions about the user's company, product, or offer (prices, delivery dates, internal numbers) that aren't in the notes or the conversation: don't guess a figure. Give a confident reply that says what can be said now and that the exact number follows. This never applies to the user's own history.`
+ 
+ /** Earlier defaults; a saved prompt still identical to one of them is upgraded on load. */
+ export const LEGACY_DEFAULT_SYSTEM_PROMPTS = [
+diff --git a/tests/chat.test.ts b/tests/chat.test.ts
+index c50ff79..0d922f3 100644
+--- a/tests/chat.test.ts
++++ b/tests/chat.test.ts
+@@ -48,13 +48,13 @@ describe("buildMessages", () => {
+ })
+ 
+ describe("composeSystemPrompt", () => {
+-  it("adds background notes, the catch-point layout, the length rule and the language", () => {
++  it("adds background notes, the spoken-prose layout, the length rule and the language", () => {
+     const out = composeSystemPrompt({ ...DEFAULT_PROMPT, notes: "I am a data engineer at Acme." }, { answerLength: "short" }, "Respond in English.")
+     expect(out.startsWith(DEFAULT_PROMPT.content)).toBe(true)
+     expect(out).toContain("Background about the user")
+     expect(out).toContain("I am a data engineer at Acme.")
+     expect(out).toContain(ANSWER_FORMAT)
+-    expect(out).toContain("Stop after the catch points.")
++    expect(out).toContain("Give the direct answer and the one mechanism sentence that proves it, then stop.")
+     expect(out.endsWith("Respond in English.")).toBe(true)
+   })
+ 

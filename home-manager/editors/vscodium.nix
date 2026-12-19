@@ -21,17 +21,10 @@
             # flaviodelgrosso.vscode-monospace-theme
             # jdinhlife.gruvbox
 
-            # catppuccin mocha with italic disabled
-            (catppuccin.catppuccin-vsc.override {
-              postPatch = ''
-                for f in themes/*.json; do
-                  sed -i -e 's/"fontStyle": "italic"/"fontStyle": ""/g' \
-                         -e 's/"fontStyle": "italic /"fontStyle": "/g' \
-                         -e 's/ italic"/"/g' "$f"
-                done
-                touch themes/.flag
-              '';
-            })
+            # patches/catppuccin.patch strips italic from fontStyle in themes/*.json
+            (catppuccin.catppuccin-vsc.overrideAttrs (_: {
+              patches = [ ../../patches/catppuccin.patch ];
+            }))
 
             catppuccin.catppuccin-vsc-icons
             # zhuangtongfa.material-theme
@@ -42,7 +35,11 @@
           (lib.optionals config.programs.go.enable [ golang.go ])
           (lib.optionals config.programs.rust.enable [
             fill-labs.dependi
-            rust-lang.rust-analyzer
+            # Latest rust-analyzer needs vscode ^1.144.0; VSCodium is at 1.143.
+            # Client uses stable API only and server.path points at nix rust-analyzer.
+            (rust-lang.rust-analyzer.overrideAttrs (_: {
+              patches = [ ../../patches/rust-analyzer.patch ];
+            }))
             tamasfe.even-better-toml
           ])
           (lib.optionals config.programs.zig.enable [ ziglang.vscode-zig ])
@@ -106,6 +103,19 @@
             "nixd" = {
               "formatting" = {
                 "command" = [ (lib.getExe pkgs.nixfmt) ];
+              };
+              "nixpkgs" = {
+                "expr" = "import (builtins.getFlake \"/home/ilham/.config/nixos\").inputs.nixpkgs { }";
+              };
+              "options" = {
+                "home-manager" = {
+                  "expr" =
+                    "(builtins.getFlake \"/home/ilham/.config/nixos\").nixosConfigurations.vivobook-m1403qa.options.home-manager.users.type.getSubOptions []";
+                };
+                "nixos" = {
+                  "expr" =
+                    "(builtins.getFlake \"/home/ilham/.config/nixos\").nixosConfigurations.vivobook-m1403qa.options";
+                };
               };
             };
           };

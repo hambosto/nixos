@@ -1,9 +1,4 @@
 { pkgs, ... }:
 {
-  home.packages = with pkgs; [
-    freepi-bridge
-    geminicommit
-    meetingly
-    pavucontrol
-  ];
+  home.packages = with pkgs; [ geminicommit ];
 }

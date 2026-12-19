@@ -67,14 +67,14 @@
 
       appearance = {
         blur = {
-          brightness = 0.9;
+          brightness = 1.0;
           client_requests = true;
-          contrast = 1;
+          contrast = 1.1;
           enabled = true;
-          noise = 0.02;
-          optimized = true;
-          passes = 5;
-          radius = 2;
+          noise = 0.01;
+          optimized = false;
+          passes = 3;
+          radius = 7;
           saturation = 1.5;
         };
         border_width = 2;
@@ -136,6 +136,13 @@
           text_unfocused = base04;
         };
         warning = base0A;
+      };
+
+      effects = {
+        preset = {
+          # add preset here
+        };
+        # set preset here
       };
 
       environment = {

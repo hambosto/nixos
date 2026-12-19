@@ -1,0 +1,11 @@
+--- a/package.json
++++ b/package.json
+@@ -28,7 +28,7 @@
+         }
+     },
+     "engines": {
+-        "vscode": "^1.144.0"
++        "vscode": "^1.143.0"
+     },
+     
+     "extensionKind": [
