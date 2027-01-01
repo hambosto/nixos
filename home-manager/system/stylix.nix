@@ -37,7 +37,7 @@
       obsidian.enable = false;
       opencode.enable = false;
       qt.enable = true;
-      river.enable = false;
+      river-classic.enable = false;
       rofi.enable = false;
       spicetify.enable = false;
       swaync.enable = false;
